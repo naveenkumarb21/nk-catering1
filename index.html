@@ -137,6 +137,12 @@ h2,h3{overflow-wrap:break-word}
 #track button.next{transform:translateX(50%) scale(.85)}
 .slider .p,.slider .n{z-index:5}.slider .p{left:4px}.slider .n{right:4px}
 @media(max-width:580px){#track{aspect-ratio:100/68}#track button{left:17%;width:66%;border-width:5px}#track button.prev{transform:translateX(-25%) scale(.85)}#track button.next{transform:translateX(25%) scale(.85)}}
+/* services: 2 per row on mobile */
+@media(max-width:580px){#svc{grid-template-columns:1fr 1fr;gap:52px 12px}#svc .f{padding:48px 6px 18px}#svc h3{font-size:1.1rem}#svc .f i{width:68px;height:68px;top:-34px;left:calc(50% - 34px);font-size:1.9rem}}
+/* stronger navy glow around image boxes */
+.logobox,#frames .frame,#track button,#track button.cur{box-shadow:0 0 46px 12px #0a1f4459}
+.window{overflow:visible;padding:16px 0}
+.slider{display:flow-root}#dots{position:relative;z-index:6}
 </style>
 </head>
 <body>
@@ -175,7 +181,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],fil
 fill('#frames',range(6),i=>`<div class="frame rv"><button aria-label="Open photo ${i}"><img src="images/cater${i}.jpeg" alt="NK Catering photo ${i}"></button></div>`);
 fill('#track',range(5),i=>`<button aria-label="Open menu card ${i}"><img src="images/menu${i}.jpeg" alt="Menu card ${i}"></button>`);
 fill('#svc','💍 Wedding,🥂 Reception,💐 Engagement,🎂 Birthday,🏡 Housewarming,🍼 Baby Shower,🌸 Puberty Function,✨ Ear Piercing Function,💼 Corporate Meeting,🎤 Political Meeting,🎭 Cultural Functions,🎉 All Events'.split(','),s=>{const [e,...n]=s.split(' ');return `<div class="f rv"><i>${e}</i><h3>${n.join(' ')}</h3></div>`});
-fill('#reasons','🧼 Quality & Hygienic Food,🥬 Fresh & Premium Ingredients,📝 Customized Menu Options,🍛 Authentic & Delicious Taste,🤝 Professional & Reliable Service,💰 Affordable & Flexible Packages'.split(','),s=>{const [e,...n]=s.split(' ');return `<div class="a rv"><i>${e}</i><h3>${n.join(' ')}</h3></div>`});
+fill('#reasons','🍽️ Quality & Hygienic Food,🥬 Fresh & Premium Ingredients,📝 Customized Menu Options,🍛 Authentic & Delicious Taste,🤝 Professional & Reliable Service,💰 Affordable & Flexible Packages'.split(','),s=>{const [e,...n]=s.split(' ');return `<div class="a rv"><i>${e}</i><h3>${n.join(' ')}</h3></div>`});
 const reviews=[
 ['Arun',5,'Excellent food quality and outstanding taste. Every dish was delicious, and our guests really enjoyed the catering service.'],
 ['Karthik',5,'Very professional catering team. The food was fresh, tasty and served perfectly throughout the function.'],
